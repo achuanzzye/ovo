@@ -3476,6 +3476,11 @@ http:\/\/dili.sqcosmos.com\/jiekou\/endpage\/ad - reject-dict
 ^https?:\/\/cdn\.sdb\.com\.cn\/widget\/pb\/pb-plugins-recomend-content - reject-dict
 ^https?:\/\/mobile\.1qianbao\.com\/mtp-web\/ui\/op_common_query_business_yqb\.json - reject-200
 ^https?:\/\/pacdn\.m\.stock\.pingan\.com\/images\/ - reject-dict
+^http:\/\/139\.196\.12\.179:8053\/httpdns\/ - reject
+^http:\/\/106\.55\.220\.18:8053\/httpdns\/ - reject
+^http:\/\/54\.222\.159\.138:8053\/httpdns\/ - reject
+^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/ - reject
+^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my - reject
 ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/search_input_ranking - reject-dict
 ^https:\/\/j1\.pupuapi\.com\/client\/assets\/discount\/order - reject-dict
 ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/global_redeem\/top_tip\/v2 - reject-dict
