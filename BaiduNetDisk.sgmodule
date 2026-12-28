@@ -1,0 +1,28 @@
+#!name=百度网盘去广告@ddgksf2013 应用净化
+#!desc=墨鱼 bdpan.ads.js V1.0.5 转 Surge（ovo 自转，不依赖 ScriptHub）：去推广/开屏/弹窗/信息流，我的页只剩头像、会员卡和设置。脚本走墨鱼上游自动更新。
+#!author=ddgksf2013 (converted by mumu)
+#!category=应用净化
+
+[Map Local]
+^https?:\/\/pan\.baidu\.com\/api\/getconfig data-type=text data="{}" status-code=200
+^https?:\/\/pan\.baidu\.com\/api\/getsyscfg data-type=text data="{}" status-code=200
+^https?:\/\/pan\.baidu\.com\/recommend\/shortseries\/list data-type=text data="{}" status-code=200
+^https?:\/\/.*baidu\.com\/rest\/.*\/membership\/(proxy\/)?guide data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/rest\/.*\/pcs\/ad data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/feed\/hotlist data-type=text data="" status-code=200
+^https?:\/\/.*zhangyuyidong\.cn\/api\/zysdk data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/queryintent\/queryhint data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/coins\/center\/notice data-type=text data="" status-code=200
+
+[Body Rewrite]
+^https?:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist http-response-jq '.result.list=[]'
+
+[Script]
+百度网盘_广告推广 = type=http-response, pattern=^https?:\/\/afd\.baidu\.com\/afd\/entry, requires-body=true, script-path=https://ddgksf2013.top/scripts/bdpan.ads.js
+百度网盘_游戏广告 = type=http-response, pattern=^https?:\/\/pan\.baidu\.com\/rest\/.*\/membership\/user\?method=gamecenter, requires-body=true, script-path=https://ddgksf2013.top/scripts/bdpan.ads.js
+百度网盘_首页信息流 = type=http-response, pattern=^https?:\/\/pan\.baidu\.com\/feed\/cardinfos, requires-body=true, script-path=https://ddgksf2013.top/scripts/bdpan.ads.js
+
+[MITM]
+hostname = %APPEND% pan.baidu.com, afd.baidu.com
