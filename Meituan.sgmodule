@@ -12,7 +12,7 @@ DOMAIN, mquic-default.meituan.com, REJECT
 AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
 AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,waimai.meituan.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,wmapi.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,wmapi.meituan.com, feedguess.meituan.com, assistify.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN-SUFFIX,waimai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 DOMAIN, httpdns.meituan.com, REJECT
 DOMAIN, httpdnsvip.meituan.com, REJECT
@@ -51,5 +51,7 @@ IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve
 IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve
 IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve
 IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
+[Script]
+美团净化 = type=http-response,pattern=^https?:\/\/(?:feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)|assistify\.meituan\.com\/assistant\/getAppClientHornConfig|mt-personalcenter\.meituan\.com\/usercenter\/display),script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/meituan.js,requires-body=true,max-size=-1
 [MITM]
-hostname = %APPEND% oneservice.meituan.com, mt-personalcenter.meituan.com, h.meituan.com, portal-portm.meituan.com, wmapi.meituan.com
+hostname = %APPEND% oneservice.meituan.com, mt-personalcenter.meituan.com, h.meituan.com, portal-portm.meituan.com, wmapi.meituan.com, feedguess.meituan.com, assistify.meituan.com
