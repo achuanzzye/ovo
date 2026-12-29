@@ -1,9 +1,7 @@
-const url = $request.url;
-let keys = "";
 try {
   const obj = JSON.parse($response.body);
-  keys = Object.keys(obj).slice(0, 20).join(",");
-  if (obj.data && typeof obj.data === "object") keys += " | data:" + Object.keys(obj.data).slice(0, 30).join(",");
-} catch (e) { keys = "not-json"; }
-$notification.post("MT-PROBE", url.split("?")[0], keys.slice(0, 500));
+  let d = obj.data;
+  let s = Array.isArray(d) ? "arr" + d.length + " " + (d[0] ? Object.keys(d[0]).join(",") : "") : (d && typeof d === "object" ? Object.keys(d).join(",") : String(d).slice(0,100));
+  $notification.post("MT-PROBE", $request.url.split("?")[0], s.slice(0,600));
+} catch(e) {}
 $done({});
