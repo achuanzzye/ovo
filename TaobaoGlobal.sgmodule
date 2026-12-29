@@ -7,6 +7,7 @@
 #!version=14
 
 [Rule]
+DOMAIN-SUFFIX, ele.me, DIRECT
 # 1. 逼淘宝核心接口走 HTTPS（只拦 taobao.com 的 QUIC，不碰图片 CDN）
 AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
 AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
