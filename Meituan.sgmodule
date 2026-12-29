@@ -52,6 +52,8 @@ IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve
 IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve
 IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
 [Script]
-美团净化 = type=http-response,pattern=^https?:\/\/(?:feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)|assistify\.meituan\.com\/assistant\/getAppClientHornConfig|mt-personalcenter\.meituan\.com\/usercenter\/display),script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/meituan.js,requires-body=true,max-size=-1
+美团feed = type=http-response,pattern=feedguess,script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/meituan.js,requires-body=true,max-size=-1
+美团AI = type=http-response,pattern=assistify,script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/meituan.js,requires-body=true,max-size=-1
+美团我的 = type=http-response,pattern=usercenter/display,script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/meituan.js,requires-body=true,max-size=-1
 [MITM]
 hostname = %APPEND% oneservice.meituan.com, mt-personalcenter.meituan.com, h.meituan.com, portal-portm.meituan.com, wmapi.meituan.com, feedguess.meituan.com, assistify.meituan.com
