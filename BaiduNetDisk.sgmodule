@@ -25,4 +25,4 @@
 百度网盘_首页信息流 = type=http-response, pattern=^https?:\/\/pan\.baidu\.com\/feed\/cardinfos, requires-body=true, script-path=https://ddgksf2013.top/scripts/bdpan.ads.js
 
 [MITM]
-hostname = %APPEND% pan.baidu.com, afd.baidu.com
+hostname = %APPEND% pan.baidu.com, afd.baidu.com, -mime.baidu.com
