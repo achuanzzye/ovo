@@ -1,7 +1,7 @@
 #!name=美团净化
 #!desc=美团本体净化，拦截私有协议
 [Rule]
-DOMAIN-SUFFIX, meituan.net, REJECT
+DOMAIN, mrn.meituan.net, REJECT
 AND,((DOMAIN-SUFFIX,meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 DOMAIN, mads.meituan.com, REJECT
 DOMAIN, shark.dianping.com, REJECT
