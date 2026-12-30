@@ -1,0 +1,6 @@
+#!name=淘宝闪购换美食外卖（测试）
+#!desc=测试模块：顶栏闪购频道打开美食外卖界面（带搜索框）。与淘宝全球+闪购同时开，放在它下面。
+[Script]
+闪购换美食外卖 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/, requires-body=true, max-size=2097152, timeout=10, script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/TaobaoFlashTest.js
+[MITM]
+hostname = %APPEND% guide-acs.m.taobao.com
