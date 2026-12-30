@@ -1,5 +1,5 @@
-#!name=淘宝全球
-#!desc=Hey全球版，顶栏加闪购频道
+#!name=淘宝全球+闪购
+#!desc=Hey全球版与闪购版合并，闪购顶部加搜索入口
 #!author=Hey-sayiwanna
 [Rule]
 DOMAIN-SUFFIX, ele.me, DIRECT
@@ -99,5 +99,7 @@ TaobaoGlobal-Feeds = type=http-request,pattern=^https?:\/\/(?:(?:guide-|trade-)?
 # 首页（全球版）、我的淘宝、购物车、设置页入口
 TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren(?:\.pageback)?|mclaren\.menue\.get)|trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://cdn.jsdelivr.net/gh/Hey-sayiwanna/Surge-Modules@main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
 
+TaobaoFlashPure-Settings = type=http-request,pattern=^https?:\/\/shopping\.ele\.me(?::\d+)?\/tbpure\/,requires-body=1,max-size=65536,timeout=8,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
+TaobaoFlashPure-Core = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
 [MITM]
-hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, trade-acs.m.taobao.com
+hostname = %APPEND% *.app-monitor.ele.me, acs.m.taobao.com, alsc-buy2.ele.me, alsc-config.ele.me, app-monitor.ele.me, cube.elemecdn.com, ele-jarvis.oss-cn-shanghai.aliyuncs.com, elemecdn.com, fuss10.elemecdn.com, guide-acs.m.taobao.com, mtop.ele.me, nr-op.elemecdn.com, poplayer.template.alibaba.com, rsc-api.ele.me, shopping.ele.me, trade-acs.m.taobao.com, trade.ele.me, waimai-guide.ele.me
