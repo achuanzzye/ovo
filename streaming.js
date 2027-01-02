@@ -3,15 +3,25 @@
  * 改自 KOP-XIAO 的 Quantumult X 版 streaming-ui-check.js
  * https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js
  * 检测：YouTube Premium / Netflix / Disney+ / Dazn / Paramount+ / Discovery+ / ChatGPT
- * 请求不指定策略组：在 Clash 里长按哪个节点运行，就测哪个节点。
+ * 在 Clash 里长按节点运行时，节点名在 $environment.params.node，
+ * 请求用 policy 指定走这个节点，长按哪个就测哪个；
+ * 面板刷新时没有节点名，请求按规则走。
  */
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36'
 const UA_WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.87 Safari/537.36'
 
+let NODE = ''
+try {
+  if (typeof $environment !== 'undefined' && $environment && $environment.params && $environment.params.node) {
+    NODE = String($environment.params.node)
+  }
+} catch (e) {}
+
 function req(method, options) {
   return new Promise(function (resolve, reject) {
     const opts = Object.assign({ timeout: 8 }, options)
+    if (NODE) opts.policy = NODE
     $httpClient[method](opts, function (error, response, data) {
       if (error) reject(error)
       else resolve({ status: response.status, headers: response.headers || {}, body: data || '' })
@@ -229,7 +239,7 @@ async function testChatGPT() {
   ])
   $done({
     title: '流媒体解锁查询',
-    content: lines.join('\n'),
+    content: (NODE ? '节点: ' + NODE + '\n' : '') + lines.join('\n'),
     icon: 'play.tv.fill',
     'icon-color': '#FF2D55',
   })
