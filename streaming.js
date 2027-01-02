@@ -3,9 +3,13 @@
  * 改自 KOP-XIAO 的 Quantumult X 版 streaming-ui-check.js
  * https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js
  * 检测：YouTube Premium / Netflix / Disney+ / Dazn / Paramount+ / Discovery+ / ChatGPT
- * 在 Clash 里长按节点运行时，节点名在 $environment.params.node，
- * 请求用 policy 指定走这个节点，长按哪个就测哪个；
- * 面板刷新时没有节点名，请求按规则走。
+ * 在 Clash 里长按节点运行时，节点名在 $environment.params.node。
+ * 注意：Clash App 内脚本的 $httpClient 不认 policy/node 参数（源码
+ * ModuleAppScriptNetwork 只跟 auto-redirect，其余选项忽略，请求走
+ * URLSession 按规则出）；policy 只在隧道扩展内的脚本里生效。
+ * 所以长按时改用 Loon 家族的 $config：临时把 GLOBAL 选中切到该节点
+ * 并切全局模式，测完还原原来的模式和 GLOBAL 选中。模块必须是
+ * .plugin（Loon 格式）才会注入 $config。面板刷新没有节点名，按规则测。
  */
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36'
@@ -227,19 +231,68 @@ async function testChatGPT() {
   }
 }
 
+async function exitRegion() {
+  try {
+    const r = await req('get', { url: 'https://www.cloudflare.com/cdn-cgi/trace' })
+    const m = /loc=([A-Z]{2})/.exec(r.body || '')
+    return m ? m[1] : ''
+  } catch (e) { return '' }
+}
+
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
+
+// 长按节点：临时切全局到该节点，返回还原函数；切不了返回 null。
+function switchToNode() {
+  if (!NODE || typeof $config === 'undefined' || !$config.getConfig) return null
+  try {
+    const cfg = JSON.parse($config.getConfig() || '{}')
+    const prevModel = typeof cfg.running_model === 'number' ? cfg.running_model : 1
+    const prevGlobal = cfg.global_proxy || ''
+    if (!$config.setSelectPolicy('GLOBAL', NODE)) return null
+    if (prevModel !== 2 && !$config.setRunningModel(2)) {
+      if (prevGlobal) $config.setSelectPolicy('GLOBAL', prevGlobal)
+      return null
+    }
+    return function restore() {
+      try {
+        if (prevModel !== 2) $config.setRunningModel(prevModel)
+        if (prevGlobal) $config.setSelectPolicy('GLOBAL', prevGlobal)
+      } catch (e) {}
+    }
+  } catch (e) { return null }
+}
+
 ;(async function () {
-  const lines = await Promise.all([
-    testYouTube(),
-    testNetflix(),
-    testDisney(),
-    testDazn(),
-    testParamount(),
-    testDiscovery(),
-    testChatGPT(),
-  ])
+  const restore = switchToNode()
+  let lines = []
+  let exit = ''
+  try {
+    if (restore) await sleep(400)
+    const results = await Promise.all([
+      testYouTube(),
+      testNetflix(),
+      testDisney(),
+      testDazn(),
+      testParamount(),
+      testDiscovery(),
+      testChatGPT(),
+      exitRegion(),
+    ])
+    lines = results.slice(0, 7)
+    exit = results[7]
+  } finally {
+    if (restore) restore()
+  }
+  let head = ''
+  if (NODE) {
+    head = '节点: ' + NODE + (exit ? ' · 出口 ' + exit : '') + '\n'
+    if (!restore) head += '⚠️ 未能切到该节点，结果按规则走\n'
+  } else if (exit) {
+    head = '出口 ' + exit + '\n'
+  }
   $done({
     title: '流媒体解锁查询',
-    content: (NODE ? '节点: ' + NODE + '\n' : '') + lines.join('\n'),
+    content: head + lines.join('\n'),
     icon: 'play.tv.fill',
     'icon-color': '#FF2D55',
   })
