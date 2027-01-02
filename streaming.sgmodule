@@ -1,10 +1,8 @@
 #!name=流媒体解锁查询
 #!desc=KOP-XIAO 流媒体解锁查询的 Surge 面板版：YouTube / Netflix / Disney+ / Dazn / Paramount+ / Discovery+ / ChatGPT
-#!arguments=POLICY:手动选择
-#!arguments-desc=POLICY: 检测走的策略组名，默认「手动选择」，测的就是你在该组里选中的节点
 
 [Panel]
 流媒体解锁查询 = script-name=流媒体解锁查询, title="流媒体解锁查询", content="点刷新开始检测", update-interval=0
 
 [Script]
-流媒体解锁查询 = type=generic, timeout=30, script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/streaming.js, argument=POLICY={{{POLICY}}}
+流媒体解锁查询 = type=generic, timeout=30, script-path=https://raw.githubusercontent.com/achuanzzye/ovo/main/streaming.js

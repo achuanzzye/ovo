@@ -3,28 +3,15 @@
  * 改自 KOP-XIAO 的 Quantumult X 版 streaming-ui-check.js
  * https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js
  * 检测：YouTube Premium / Netflix / Disney+ / Dazn / Paramount+ / Discovery+ / ChatGPT
- * 全部请求走模块参数 POLICY 指定的策略组（默认「手动选择」），测的就是你手动选的那个节点。
+ * 请求不指定策略组：在 Clash 里长按哪个节点运行，就测哪个节点。
  */
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36'
 const UA_WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.87 Safari/537.36'
 
-let POLICY = '手动选择'
-try {
-  if (typeof $argument === 'string' && $argument) {
-    $argument.split('&').forEach(function (kv) {
-      const i = kv.indexOf('=')
-      if (i > 0 && kv.slice(0, i) === 'POLICY') {
-        const v = decodeURIComponent(kv.slice(i + 1)).trim()
-        if (v) POLICY = v
-      }
-    })
-  }
-} catch (e) {}
-
 function req(method, options) {
   return new Promise(function (resolve, reject) {
-    const opts = Object.assign({ timeout: 8, policy: POLICY }, options)
+    const opts = Object.assign({ timeout: 8 }, options)
     $httpClient[method](opts, function (error, response, data) {
       if (error) reject(error)
       else resolve({ status: response.status, headers: response.headers || {}, body: data || '' })
@@ -242,7 +229,7 @@ async function testChatGPT() {
   ])
   $done({
     title: '流媒体解锁查询',
-    content: lines.join('\n') + '\n策略组: ' + POLICY,
+    content: lines.join('\n'),
     icon: 'play.tv.fill',
     'icon-color': '#FF2D55',
   })
